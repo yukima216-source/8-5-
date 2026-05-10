@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>速読解力 8級 模擬検定 💜</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#fdf0ff}input,button{font-family:inherit}</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+const T={bg:"#fdf0ff",surface:"#fff",border:"#e8c0f0",ink:"#3b1045",inkSoft:"#6b3575",muted:"#a870b8",accent:"#a855f7",accentBg:"#faf0ff",accentSoft:"#d8b4fe",gold:"#d97706",goldBg:"#fef9ee",green:"#16a34a",greenBg:"#f0fdf4",red:"#dc2626",redBg:"#fff1f1",purple:"#9333ea",purpleBg:"#fdf4ff",shadow:"0 2px 16px rgba(168,85,247,0.10)"};
+
+const P1={title:"科学技術と人間の未来",chars:2150,text:`【第一段落】
+　二十一世紀に入り、科学技術の進歩は急速に加速しています。人工知能（AI）、バイオテクノロジー、量子コンピューター、宇宙開発など、かつてSF小説の中だけに存在したような技術が、次々と現実のものになりつつあります。こうした技術革新は、人類が直面するさまざまな課題——気候変動、感染症、食料不足、貧困——を解決する可能性を秘めていると同時に、新たなリスクや倫理的問題も生み出しています。
+
+【第二段落】
+　なかでも特に注目されているのが、人工知能の発展です。AIは今や、囲碁や将棋でプロ棋士を超え、医療画像診断で専門家並みの精度を達成し、自然言語処理の分野では人間に近い文章の生成・理解を可能にしています。こうした能力の急速な向上の背景には、膨大なデータを学習させる「機械学習」および「深層学習（ディープラーニング）」という技術があります。しかし、AIはあくまでパターンの認識と予測を行うものであり、創造性や感情、道徳的判断力を持つわけではありません。AIが出す「答え」を批判的に検討し、最終的な判断を下すのは人間でなければならないのです。
+
+【第三段落】
+　バイオテクノロジーの進歩も、社会に大きなインパクトを与えています。「ゲノム編集」と呼ばれる技術を使えば、生物の遺伝子を自在に書き換えることができます。これにより、難病の治療薬開発や、害虫に強い農作物の品種改良などへの応用が期待されています。しかし一方で、人間の受精卵に遺伝子操作を施すことへの倫理的懸念や、生態系への予測不能な影響など、慎重に検討すべき問題も多くあります。科学技術は「中立」ですが、それをどのように使うかは、人間の価値観と判断に委ねられています。
+
+【第四段落】
+　また、技術の恩恵を世界中の人々が等しく受けられるかどうかという「デジタルデバイド（情報格差）」の問題も重要です。高度な技術を持つ国と持たない国、あるいは同じ国の中でもインターネットにアクセスできる人とできない人の間で、経済的・教育的な格差がさらに拡大するリスクがあります。技術の進歩を真に人類全体の福祉に役立てるためには、国際的な協力と、公正な技術の普及が不可欠です。
+
+【第五段落】
+　科学技術は人類に多くの可能性をもたらす一方で、使い方を誤れば深刻な問題を引き起こす「両刃の剣」です。重要なのは、技術の発展に伴う変化を受動的に受け入れるのではなく、市民一人ひとりがその影響を理解し、社会全体としてどのような方向へ技術を発展させるかについて、積極的に議論に参加することです。そのためには、科学技術についての基本的な知識（サイエンスリテラシー）を身につけることが、現代を生きるすべての人に求められています。`,
+questions:[
+  {type:"sort",q:"次の文を文章の順番通りに並べ替えてください。",items:["A：バイオテクノロジーと倫理問題","B：技術の恩恵の格差問題","C：科学技術の急速な進歩と課題","D：AIの能力と限界"],answer:[2,3,0,1],answerLabel:"C→D→A→B"},
+  {type:"sort",q:"意味が通るように並べ替えてください。\n①ゲノム編集技術が開発される②遺伝子を書き換えて病気を治す研究が進む③生態系や倫理面での懸念が生まれる④農作物の品種改良への応用が期待される",items:["①→②→③→④","①→④→②→③","②→①→③→④","①→②→④→③"],answer:3,isSortChoice:true},
+  {type:"sort",q:"「デジタルデバイド」問題について正しい順序はどれですか？",items:["格差が生まれる→技術を持つ国と持たない国→国際協力が必要","技術を持つ国と持たない国→格差が生まれる→国際協力が必要","国際協力が必要→格差が生まれる→技術を持つ国","技術を持つ国→国際協力が必要→格差が生まれる"],answer:1,isSortChoice:true},
+  {type:"choice",q:"AIが得意とすることとして文章の内容と合っているのはどれですか？",choices:["道徳的な判断を下すこと","創造的な芸術作品を生み出すこと","パターンの認識と予測","感情を理解して共感すること"],answer:2},
+  {type:"choice",q:"AIの急速な発展の背景にある技術はどれですか？",choices:["量子コンピューター","機械学習と深層学習","ゲノム編集","ブロックチェーン"],answer:1},
+  {type:"choice",q:"ゲノム編集技術への懸念として文中にないものはどれですか？",choices:["人間の受精卵への倫理的懸念","生態系への予測不能な影響","農作物の品種改良への悪影響","慎重な検討が必要な問題"],answer:2},
+  {type:"choice",q:"筆者が「科学技術は両刃の剣」と言っているのはなぜですか？",choices:["切れ味が良すぎて使いにくいから","人類に可能性をもたらす一方で使い方を誤ると問題を起こすから","二人で使わないといけないから","剣のように危険だから"],answer:1},
+  {type:"choice",q:"技術の進歩に対して市民に求められていることはどれですか？",choices:["技術の発展を止めること","変化を受動的に受け入れること","科学技術の基本知識を持ち議論に積極的に参加すること","専門家に任せること"],answer:2},
+  {type:"choice",q:"この文章の主なテーマとして最も適切なものはどれですか？",choices:["AIは人間より優れていること","科学技術の進歩の可能性とリスクと人間の役割","ゲノム編集技術の歴史","デジタルデバイドを解決する方法"],answer:1},
+  {type:"fill",q:"（　）に入る言葉を選んでください。\n「AIはパターンの（　）と予測を行うが、創造性や感情を持つわけではない。」",choices:["発明","認識","想像","批判"],answer:1},
+  {type:"fill",q:"（　）に入る言葉を選んでください。\n「科学技術を真に人類全体の福祉に役立てるためには、国際的な（　）が不可欠だ。」",choices:["競争","対立","協力","分断"],answer:2},
+  {type:"fill",q:"（　）に入る言葉を選んでください。\n「現代を生きるすべての人には（　）を身につけることが求められている。」",choices:["コンピューターリテラシー","サイエンスリテラシー","メディアリテラシー","金融リテラシー"],answer:1},
+  {type:"summary",q:"この文章の要旨として最も適切なものを選んでください。",choices:["AI技術は人間を超えたので人間の仕事はなくなる","科学技術の急速な進歩はリスクも伴うため市民が積極的に理解し議論に参加することが重要","ゲノム編集技術は危険なので禁止すべき","デジタルデバイドは解決不可能な問題"],answer:1},
+  {type:"summary",q:"【第五段落】で筆者が最も伝えたいことはどれですか？",choices:["科学技術は専門家だけが理解すればよい","技術の進歩はすべて悪い影響をもたらす","技術の発展の方向を社会全体で議論しサイエンスリテラシーを持つことが現代人に必要","科学技術を止めて自然に帰るべき"],answer:2},
+]};
+
+const P2={title:"読書という行為について",chars:2100,text:`【第一段落】
+　デジタル化が急速に進む現代において、「読書離れ」が社会的な問題として取り上げられることが増えています。スマートフォンやSNSの普及により、人々が活字の本を読む時間は確実に減少しています。しかし、だからこそ今一度、「読書とは何か」「読書はわたしたちに何をもたらすか」を改めて考えてみる価値があるのではないでしょうか。
+
+【第二段落】
+　読書の本質は、単に情報を取り込む行為ではありません。書かれた言葉を媒介として、著者の思考・経験・感情と読者の内面とが対話する、知的で創造的な営みです。一冊の本を読むとき、読者は著者の視点を借りながらも、自らの経験や知識と結びつけ、独自の意味を構築していきます。同じ本を読んでも、人によって受け取り方が異なるのは、このような能動的な意味構築のプロセスが読書の核心にあるからです。
+
+【第三段落】
+　読書は、語彙力や読解力の向上はもちろん、共感力や批判的思考力の育成にも深く関わっています。フィクション（小説や物語）を読むことで、異なる文化や時代、価値観を生きる登場人物の視点を疑似体験し、自分とは異なる他者への理解と想像力を深めることができます。一方、ノンフィクションや論説文を読むことは、筆者の主張の根拠を吟味し、自らの考えと照らし合わせる批判的思考力を鍛える機会を与えてくれます。
+
+【第四段落】
+　「精読」と「速読」という読み方の違いにも注目してみましょう。精読とは、一字一句を丁寧に理解しながら読む方法であり、文学作品や哲学書、専門的な論文を読む際に適しています。速読とは、文章の大意（おおまかな意味）や重要なポイントを素早く把握する読み方であり、多くの情報を短時間で処理する必要がある現代社会において特に重要な技能です。どちらの読み方が優れているわけではなく、目的や対象に応じて使い分けることが、読書の達人への道と言えるでしょう。
+
+【第五段落】
+　読書の習慣を持つことは、変化の激しい現代を生き抜くための、きわめて実践的な力につながります。読書によって培われた語彙力・論理的思考力・共感力は、学力や学習効率を高めるだけでなく、コミュニケーション能力や問題解決能力の土台にもなります。デジタルコンテンツが溢れる時代だからこそ、意識的に本と向き合い、思考を深める習慣を持つことが、これからの時代をたくましく生きるための重要な武器になるのです。`,
+questions:[
+  {type:"sort",q:"次の文を文章の順番通りに並べ替えてください。",items:["A：精読と速読の違いと使い分け","B：読書離れの現状と問題提起","C：読書が培う力と現代社会での意義","D：読書の本質——著者と読者の対話"],answer:[1,3,0,2],answerLabel:"B→D→A→C"},
+  {type:"sort",q:"読書の効果を論理が通るように並べてください。\n①語彙力・読解力が向上する②批判的思考力が鍛えられる③共感力・想像力が深まる④コミュニケーション能力の土台ができる",items:["①→③→②→④","③→①→②→④","①→②→③→④","④→①→②→③"],answer:0,isSortChoice:true},
+  {type:"sort",q:"速読について説明した内容を正しい順序に並べたものはどれですか？",items:["速読の特徴→速読の適した場面→速読の評価","速読の評価→速読の特徴→速読の適した場面","速読の適した場面→速読の評価→速読の特徴","速読の特徴→速読の評価→速読の適した場面"],answer:0,isSortChoice:true},
+  {type:"choice",q:"筆者が読書の「本質」として述べていることはどれですか？",choices:["情報をすばやく取り込む行為","著者と読者が言葉を通じて対話する知的・創造的な営み","知識量を増やすこと","本を速く読むこと"],answer:1},
+  {type:"choice",q:"同じ本を読んでも受け取り方が異なる理由として文中に書かれているのはどれですか？",choices:["読む時間帯が違うから","著者の意図が不明確だから","能動的な意味構築のプロセスが読書の核心にあるから","本の種類が違うから"],answer:2},
+  {type:"choice",q:"フィクションを読む効果として文中に書かれているものはどれですか？",choices:["批判的思考力が鍛えられる","異なる文化・時代・価値観への理解と想像力が深まる","専門的な知識が増える","速く読む習慣がつく"],answer:1},
+  {type:"choice",q:"精読が特に適しているのはどのような本ですか？",choices:["速報性の高いニュース","多くの情報を短時間で処理するもの","文学作品や哲学書・専門的な論文","SNSの投稿"],answer:2},
+  {type:"choice",q:"速読が現代社会で重要な理由として文中に述べられているのはどれですか？",choices:["読む時間が増えたから","多くの情報を短時間で処理する必要があるから","本の数が増えたから","著者が多くなったから"],answer:1},
+  {type:"choice",q:"この文章全体を通じて筆者が伝えたいことはどれですか？",choices:["スマートフォンの使用をやめるべき","速読だけ練習すればよい","デジタル時代だからこそ読書習慣を持ち思考を深めることが重要","読書は古い習慣"],answer:2},
+  {type:"fill",q:"（　）に入る言葉を選んでください。\n「読書は著者の思考・経験と読者の内面とが（　）する、知的で創造的な営みだ。」",choices:["競争","対立","対話","無関係"],answer:2},
+  {type:"fill",q:"（　）に入る言葉を選んでください。\n「ノンフィクションを読むことは筆者の主張の根拠を（　）し批判的思考力を鍛える機会となる。」",choices:["無視","丸暗記","模倣","吟味"],answer:3},
+  {type:"fill",q:"（　）に入る言葉を選んでください。\n「精読とは（　）を丁寧に理解しながら読む方法で文学作品に適している。」",choices:["大まかな内容","一字一句","要点だけ","著者の意図"],answer:1},
+  {type:"summary",q:"この文章の要旨として最も適切なものを選んでください。",choices:["速読だけを身につければ現代社会を生き抜ける","デジタル化時代においても読書は著者との対話であり語彙力・思考力・共感力を育てる重要な習慣","フィクションよりノンフィクションの方が価値がある","精読と速読はどちらか一方だけ選べばよい"],answer:1},
+  {type:"summary",q:"（　）に入る最も適切な言葉を選んでください。\n「デジタルコンテンツが溢れる時代だからこそ意識的に本と向き合い（　）を深める習慣が重要な武器になる。」",choices:["消費","娯楽","思考","SNS"],answer:2},
+]};
+
+function pad(n){return String(n).padStart(2,"0")}
+function wpmCalc(chars,ms){return Math.round((chars/(ms/1000))*60)}
+function Btn({onClick,children,color,outline,disabled,style}){color=color||T.accent;return <button onClick={disabled?undefined:onClick} style={{width:"100%",padding:"14px",borderRadius:14,fontSize:15,fontWeight:800,cursor:disabled?"not-allowed":"pointer",border:outline?("2px solid "+T.border):"none",background:outline?"transparent":color,color:outline?T.inkSoft:"#fff",opacity:disabled?0.4:1,boxShadow:(outline||disabled)?"none":"0 4px 14px rgba(0,0,0,0.15)",...(style||{})}}>{children}</button>;}
+function Card({children,style,onClick}){return <div onClick={onClick} style={{background:T.surface,border:"1.5px solid "+T.border,borderRadius:18,padding:16,boxShadow:T.shadow,cursor:onClick?"pointer":"default",...(style||{})}}>{children}</div>;}
+
+function ExamLesson({onBack}){
+  const [phase,setPhase]=useState("intro");const [examPart,setExamPart]=useState(1);const [timeLeft,setTimeLeft]=useState(15*60);const [readStart,setReadStart]=useState(null);const [readingMs1,setReadingMs1]=useState(0);const [readingMs2,setReadingMs2]=useState(0);const [qIdx,setQIdx]=useState(0);const [p1Scores,setP1Scores]=useState([]);const [p2Scores,setP2Scores]=useState([]);const [sortOrder,setSortOrder]=useState([]);const [selected,setSelected]=useState(null);const [confirmed,setConfirmed]=useState(false);const timerRef=useRef(null);
+  const passage=examPart===1?P1:P2;const questions=passage.questions;const q=questions[qIdx];
+  useEffect(()=>{if(phase!=="questions"){clearInterval(timerRef.current);return;}setTimeLeft(15*60);timerRef.current=setInterval(()=>setTimeLeft(t=>t<=1?(clearInterval(timerRef.current),0):t-1),1000);return ()=>clearInterval(timerRef.current);},[phase,examPart]);
+  useEffect(()=>{if(phase==="reading")setReadStart(Date.now());},[phase,examPart]);
+  useEffect(()=>{if(q&&q.type==="sort"&&!q.isSortChoice)setSortOrder(q.items.map((_,i)=>i));setSelected(null);setConfirmed(false);},[qIdx,examPart]);
+  function finishReading(){const ms=Date.now()-readStart;if(examPart===1)setReadingMs1(ms);else setReadingMs2(ms);setPhase("questions");setQIdx(0);}
+  function isCorrect(){if(!q)return false;if(q.type==="sort"&&!q.isSortChoice)return JSON.stringify(sortOrder)===JSON.stringify(q.answer);return selected===q.answer;}
+  function handleConfirm(){if(q.type==="sort"&&!q.isSortChoice){setConfirmed(true);}else{if(selected===null)return;setConfirmed(true);}}
+  function moveItem(idx,dir){if(confirmed)return;setSortOrder(arr=>{const a=[...arr];const sw=idx+dir;if(sw<0||sw>=a.length)return a;[a[idx],a[sw]]=[a[sw],a[idx]];return a;});}
+  function handleNext(){const correct=isCorrect();const arr=examPart===1?p1Scores:p2Scores;const newArr=[...arr,correct?1:0];if(examPart===1)setP1Scores(newArr);else setP2Scores(newArr);if(qIdx+1>=questions.length){clearInterval(timerRef.current);if(examPart===1){setExamPart(2);setPhase("between");setQIdx(0);setSortOrder([]);setSelected(null);setConfirmed(false);}else setPhase("result");}else setQIdx(i=>i+1);}
+  const tL={sort:"並び替え",choice:"択一",fill:"穴埋め",summary:"要旨"};const tB={sort:T.purpleBg,choice:T.accentBg,fill:T.goldBg,summary:T.greenBg};const tC={sort:T.purple,choice:T.accent,fill:T.gold,summary:T.green};
+
+  if(phase==="intro")return(<div style={{padding:"20px 16px 40px",maxWidth:480,margin:"0 auto"}}><button onClick={onBack} style={{background:"none",border:"none",color:T.muted,cursor:"pointer",marginBottom:16,fontSize:14}}>← もどる</button><h2 style={{fontSize:20,fontWeight:900,color:T.ink,margin:"0 0 16px"}}>検定を始めよう！🏆</h2><Card style={{marginBottom:16,background:"linear-gradient(135deg,#faf0ff,#e9d5ff)",border:"1.5px solid #d8b4fe"}}>{[["文章量","各約2,100文字"],["設問数","各14問"],["出題形式","並び替え・択一・穴埋め・要旨"],["制限時間","各15分"],["合格基準","200点中160点以上"]].map(([l,v])=>(<div key={l} style={{display:"flex",justifyContent:"space-between",padding:"4px 0",borderBottom:"1px solid #d8b4fe"}}><span style={{fontSize:13,color:T.inkSoft}}>{l}</span><span style={{fontSize:13,fontWeight:700,color:T.purple}}>{v}</span></div>))}</Card><Btn onClick={()=>setPhase("reading")} color={T.accent}>🏆 検定スタート！ →</Btn></div>);
+
+  if(phase==="reading"){const iv=examPart===2;return(<div style={{padding:"20px 16px 40px",maxWidth:520,margin:"0 auto"}}><div style={{background:"linear-gradient(135deg,#faf0ff,#e9d5ff)",border:"1.5px solid #d8b4fe",borderRadius:14,padding:"10px 16px",marginBottom:14,display:"flex",justifyContent:"space-between"}}><span style={{fontWeight:800,color:T.accent}}>{"検定"+(examPart===1?"1（横書き）":"2（縦書き）")}</span><span style={{fontSize:12,color:T.purple}}>制限時間 15分</span></div><h2 style={{fontSize:16,fontWeight:800,color:T.ink,margin:"0 0 4px"}}>{passage.title}</h2><p style={{color:T.muted,fontSize:12,margin:"0 0 10px"}}>約{passage.chars}文字　読み終わったら押してね</p><div style={{background:T.surface,border:"1.5px solid "+T.border,borderRadius:16,padding:"16px",fontSize:15,lineHeight:1.9,color:T.ink,overflowY:iv?"hidden":"auto",overflowX:iv?"auto":"hidden",maxHeight:iv?"none":"55vh",height:iv?"55vw":"auto",writingMode:iv?"vertical-rl":"horizontal-tb",marginBottom:16}}>{passage.text}</div><Btn onClick={finishReading} color={T.accent}>読みおわった！ ✓</Btn></div>);}
+
+  if(phase==="questions"&&q){const mins=Math.floor(timeLeft/60),secs=timeLeft%60;const tc=timeLeft<120?T.red:timeLeft<300?T.gold:T.green;const correct=isCorrect();return(<div style={{padding:"16px 16px 40px",maxWidth:520,margin:"0 auto"}}><div style={{display:"flex",justifyContent:"space-between",marginBottom:8}}><div style={{display:"flex",gap:8}}><span style={{fontSize:11,fontWeight:700,color:tC[q.type],background:tB[q.type],padding:"2px 10px",borderRadius:99}}>{tL[q.type]}</span><span style={{fontSize:12,color:T.muted}}>問{qIdx+1}/14</span></div><div style={{fontFamily:"monospace",fontSize:15,fontWeight:800,color:tc}}>⏱{pad(mins)}:{pad(secs)}</div></div><div style={{background:T.border,borderRadius:99,height:6,overflow:"hidden",marginBottom:12}}><div style={{width:(qIdx/14*100)+"%",height:"100%",background:tC[q.type],borderRadius:99}}/></div><Card style={{marginBottom:12,padding:"12px 14px"}}><p style={{fontSize:14,fontWeight:700,color:T.ink,lineHeight:1.8,margin:0,whiteSpace:"pre-line"}}>{q.q}</p></Card>{q.type==="sort"&&!q.isSortChoice?(<div style={{marginBottom:14}}>{confirmed?(q.answer.map((oi,pos)=>(<div key={pos} style={{background:T.greenBg,border:"2px solid "+T.green,borderRadius:12,padding:"10px 12px",fontSize:13,color:T.green,fontWeight:700,marginBottom:6}}>{(pos+1)+"位　"+q.items[oi]}</div>))):(sortOrder.map((oi,pos)=>(<div key={pos} style={{display:"flex",gap:8,marginBottom:6}}><div style={{background:T.accentBg,border:"1.5px solid "+T.accentSoft,borderRadius:12,padding:"10px 12px",flex:1,fontSize:13}}>{(pos+1)+"　"+q.items[oi]}</div><div style={{display:"flex",flexDirection:"column",gap:3}}><button onClick={()=>moveItem(pos,-1)} style={{background:T.surface,border:"1px solid "+T.border,borderRadius:6,padding:"3px 8px",cursor:"pointer"}}>▲</button><button onClick={()=>moveItem(pos,1)} style={{background:T.surface,border:"1px solid "+T.border,borderRadius:6,padding:"3px 8px",cursor:"pointer"}}>▼</button></div></div>)))}</div>):(<div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:14}}>{q.choices.map((c,i)=>{let bg=T.surface,border=T.border,col=T.inkSoft,fw=500;if(confirmed){if(i===q.answer){bg=T.greenBg;border=T.green;col=T.green;fw=700;}else if(i===selected){bg=T.redBg;border=T.red;col=T.red;}}else if(i===selected){bg=tB[q.type];border=tC[q.type];col=tC[q.type];fw=700;}return <button key={i} onClick={()=>{if(!confirmed)setSelected(i);}} style={{background:bg,border:"2px solid "+border,borderRadius:12,padding:"12px 14px",textAlign:"left",cursor:confirmed?"default":"pointer",color:col,fontSize:13,fontWeight:fw,whiteSpace:"pre-line"}}>{"ＡＢＣＤ"[i]+"　"}{c}</button>;})}</div>)}{confirmed?(<div><div style={{background:correct?T.greenBg:T.redBg,border:"2px solid "+(correct?T.green:T.red),borderRadius:12,padding:"12px 14px",marginBottom:10,color:correct?T.green:T.red,fontSize:13,fontWeight:700}}>{correct?"✓ 正解！":(q.type==="sort"&&!q.isSortChoice?"✗ 正しい順序："+q.answerLabel:"✗ 正解は「"+(q.choices?q.choices[q.answer]:q.answerLabel)+"」")}</div><Btn onClick={handleNext} color={T.accent}>{qIdx+1>=questions.length?("検定"+examPart+"終了 →"):"次の問題 →"}</Btn></div>):(<Btn onClick={handleConfirm} disabled={q.type!=="sort"||q.isSortChoice?selected===null:false} color={T.accent}>答える</Btn>)}</div>);}
+
+  if(phase==="between"){const w1=readingMs1>0?wpmCalc(P1.chars,readingMs1):0;const s1=p1Scores.reduce((a,b)=>a+b,0);return(<div style={{padding:"24px 16px 40px",maxWidth:480,margin:"0 auto",textAlign:"center"}}><div style={{fontSize:52,marginBottom:8}}>📄</div><h2 style={{fontSize:20,fontWeight:800,color:T.ink,margin:"0 0 6px"}}>検定1 完了！</h2><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,margin:"16px 0"}}><Card style={{textAlign:"center",background:T.accentBg}}><div style={{fontSize:11,color:T.accent}}>読書速度</div><div style={{fontSize:22,fontWeight:900,color:T.accent}}>{w1}字/分</div><div style={{fontSize:10,color:T.muted}}>{w1>=450?"8級基準✨":w1>=350?"もう少し":"練習中"}</div></Card><Card style={{textAlign:"center",background:T.purpleBg}}><div style={{fontSize:11,color:T.purple}}>検定1スコア</div><div style={{fontSize:22,fontWeight:900,color:T.purple}}>{Math.round(s1/14*100)}/100</div></Card></div><Btn onClick={()=>setPhase("reading")} color={T.accent}>検定2（縦書き）を始める →</Btn></div>);}
+
+  if(phase==="result"){const w1=readingMs1>0?wpmCalc(P1.chars,readingMs1):0;const w2=readingMs2>0?wpmCalc(P2.chars,readingMs2):0;const avg=Math.round((w1+w2)/2);const s1=p1Scores.reduce((a,b)=>a+b,0);const s2=p2Scores.reduce((a,b)=>a+b,0);const p1r=Math.round(s1/14*100),p2r=Math.round(s2/14*100);const total=p1r+p2r;const passed=total>=160,sub=!passed&&total>=120;return(<div style={{padding:"20px 16px 40px",maxWidth:480,margin:"0 auto",textAlign:"center"}}><div style={{fontSize:60,marginBottom:6}}>{passed?"🏆":sub?"📜":"💪"}</div><div style={{fontSize:13,fontWeight:800,color:passed?T.gold:T.accent,letterSpacing:2,marginBottom:4}}>{passed?"認　定":sub?"準　認　定":"認定されません"}</div><h2 style={{fontSize:24,fontWeight:900,color:passed?T.gold:T.ink,margin:"0 0 4px"}}>{passed?"8級 合格！":sub?"準認定":"もう少し！"}</h2><p style={{color:T.muted,fontSize:13,margin:"0 0 16px"}}>{passed?"おめでとう！8級の基準を満たしました！":sub?"惜しい！練習を続けよう。":"カリキュラムで練習を続けよう！"}</p><Card style={{marginBottom:14,background:passed?"linear-gradient(135deg,#fef9ee,#fde68a)":"linear-gradient(135deg,#faf0ff,#e9d5ff)"}}><div style={{fontSize:44,fontWeight:900,color:passed?T.gold:T.accent}}>{total}</div><div style={{fontSize:13,color:T.muted}}>/ 200点　{passed?"→ 認定":sub?"→ 準認定":"→ 認定されません"}</div><div style={{background:"rgba(0,0,0,0.1)",borderRadius:99,height:10,overflow:"hidden",marginTop:10}}><div style={{width:Math.min(total/200*100,100)+"%",height:"100%",background:passed?T.gold:T.accent,borderRadius:99,transition:"width 1s"}}/></div></Card><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>{[["📖","検定1",p1r+"/100"],["📖","検定2",p2r+"/100"],["⚡","読書速度",avg+"字/分"],["🎯","読解速度",Math.round(avg/3)+"字/分"]].map(([ic,lb,v])=>(<Card key={lb} style={{textAlign:"center",padding:"10px 6px"}}><div style={{fontSize:20}}>{ic}</div><div style={{fontSize:15,fontWeight:800,color:T.accent}}>{v}</div><div style={{fontSize:10,color:T.muted}}>{lb}</div></Card>))}</div><Btn onClick={onBack} color={T.accent}>もどる</Btn></div>);}
+  return null;
+}
+
+function App(){
+  const [started,setStarted]=useState(false);
+  if(started)return(<div style={{minHeight:"100vh",background:T.bg,fontFamily:"'Hiragino Kaku Gothic ProN',sans-serif"}}><div style={{position:"sticky",top:0,background:T.surface,borderBottom:"1.5px solid "+T.border,height:50,display:"flex",alignItems:"center",padding:"0 20px"}}><div style={{fontWeight:900,fontSize:16,color:T.accent}}>💜 8級 模擬検定</div></div><ExamLesson onBack={()=>setStarted(false)}/></div>);
+  return(<div style={{minHeight:"100vh",background:T.bg,fontFamily:"'Hiragino Kaku Gothic ProN',sans-serif",display:"flex",alignItems:"center",justifyContent:"center",padding:24}}><div style={{maxWidth:400,width:"100%",textAlign:"center"}}><div style={{fontSize:64,marginBottom:16}}>💜</div><h1 style={{fontSize:26,fontWeight:900,color:T.accent,marginBottom:8}}>速読解力 8級</h1><h2 style={{fontSize:20,fontWeight:800,color:T.ink,margin:"0 0 20px"}}>模擬検定</h2><Card style={{marginBottom:20,background:"linear-gradient(135deg,#faf0ff,#e9d5ff)",border:"1.5px solid #d8b4fe",textAlign:"left"}}>{[["認定読解速度","150字/分以上"],["読書速度目安","450字/分以上"],["合格点","200点中160点以上"],["設問数","各14問"]].map(([l,v])=>(<div key={l} style={{display:"flex",justifyContent:"space-between",padding:"5px 0",borderBottom:"1px solid #d8b4fe"}}><span style={{fontSize:13,color:T.inkSoft}}>{l}</span><span style={{fontSize:13,fontWeight:700,color:T.purple}}>{v}</span></div>))}</Card><Btn onClick={()=>setStarted(true)} color={T.accent}>🏆 検定を始める！</Btn></div></div>);
+}
+ReactDOM.render(<App/>,document.getElementById("root"));
+</script>
+</body>
+</html>
